@@ -140,7 +140,9 @@ export default  function Home() {
 
     // TODO: spawn
     // On garde les valeurs finales (opacity: 1), sinon Slimey redevient invisible
-   animer("slimeyId", FADE_IN, SPAWN_DURATION_MS, true); 
+  animer("slimeyId", FADE_IN, SPAWN_DURATION_MS, true); 
+
+
     
   };
 
@@ -150,22 +152,24 @@ export default  function Home() {
     // TODO: death
     // Les deux animations jouent en même temps (pas de await entre les deux)
       // await animer("slimeyId", FADE_OUT, SPAWN_DURATION_MS, true); 
-         await animer("slimeyId", SHAKE_X, SHAKE_DURATION_MS, false); 
-           await animer("slimeyId", FADE_OUT, SPAWN_DURATION_MS, true); 
+
+     animer("slimeyId", FADE_OUT, DEATH_DURATION_MS, true);
+       animer("slimeyId", SHAKE_X, SHAKE_DURATION_MS)
+      
   };
 
   const attack = async () => {
     // TODO: attack
     // await : on attend la fin de l'élan avant de jouer l'attaque
-    await animer("slimeyId", JELLO, PREATTACK_DURATION_MS, true);
-     await animer("slimeyId", PULSE, PREATTACK_DURATION_MS, true); 
+   await animer("slimeyId", JELLO, PREATTACK_DURATION_MS); 
+   animer("slimeyId", PULSE, ATTACK_DURATION_MS);
   };
 
   const bounceShakeFlip = async () => {
     // TODO: bounceShakeFlip
-        await animer("slimeyId", BOUNCE, BOUNCE_DURATION_MS, true);
-         await animer("slimeyId", SHAKE_X, SHAKE_DURATION_MS, true);
-          await animer("slimeyId", FLIP, FLIP_DURATION_MS, true);
+    await animer("slimeyId", BOUNCE, BOUNCE_DURATION_MS);
+    await animer("slimeyId", SHAKE_X, SHAKE_DURATION_MS);
+    await animer("slimeyId", FLIP, FLIP_DURATION_MS);
 
     //  await animer("slimeyId", ROTATE_HOR, ROTATE_DURATION_MS, true); 
   };
@@ -176,10 +180,11 @@ export default  function Home() {
     // On n'utilisera pas l'option de boucler l'animation, car on veut 2 rotations au centre puis 1 rotation horizontale, et non pas 3 rotations au centre
 
     while(true){
+ await animer("slimeyId", BOUNCE, BOUNCE_DURATION_MS);
+    await animer("slimeyId", SHAKE_X, SHAKE_DURATION_MS);
+    await animer("slimeyId", FLIP, FLIP_DURATION_MS);
 
-       await animer("slimeyId", ROTATE_CENTER, ROTATE_DURATION_MS);
-      await animer("slimeyId", ROTATE_CENTER, ROTATE_DURATION_MS);
-       await animer("slimeyId", ROTATE_HOR, ROTATE_DURATION_MS);
+     
     }
   //  await animer("slimeyId", ROTATE_CENTER, ROTATE_DURATION_MS);
 
